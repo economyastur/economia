@@ -1,0 +1,42 @@
+name: Sondeo (temporal)
+on: { workflow_dispatch: {} }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > p.py <<'PY'
+          import json, urllib.request, re
+          def get(u, t=90, raw=False):
+              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': '*/*'})
+              b = urllib.request.urlopen(r, timeout=t).read(); return b if raw else b.decode('utf-8', 'replace')
+          def J(u):
+              try: return json.loads(get(u))
+              except Exception as e: print('  ERR', u, e); return None
+          INE = 'https://servicios.ine.es/wstempus/js/ES'
+          ops = J(f'{INE}/OPERACIONES_DISPONIBLES') or []
+          for o in ops:
+              if re.search(r'coste laboral|transmisiones de derechos|producci[oó]n industrial', o.get('Nombre',''), re.I): print('OP', o['Id'], o.get('Codigo'), '|', o['Nombre'])
+          def tablas(op, pat):
+              for x in J(f'{INE}/TABLAS_OPERACION/{op}') or []:
+                  if re.search(pat, x['Nombre'], re.I): print('  T', op, x['Id'], '|', x['Nombre'][:130])
+          tablas('ETCL', r'coste|trabajador')
+          tablas('ETDP', r'vivienda|compraventa')
+          tablas('IPI', r'nacional|general')
+          def series(tabla, pats, n=8):
+              s = J(f'{INE}/SERIES_TABLA/{tabla}') or []
+              out = [x for x in s if all(re.search(p, x['Nombre'], re.I) for p in pats)]
+              print(f'### tabla {tabla}: {len(s)} series, {len(out)} coinciden')
+              for x in out[:n]:
+                  d = J(f'{INE}/DATOS_SERIE/{x["COD"]}?nult=2')
+                  print('  ', x['COD'], '|', x['Nombre'][:150], '|', [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in (d or {}).get('Data', [])])
+          import sys
+          for tid, pats in [(6061, [r'nacional', r'coste salarial total|coste laboral total']), (6030, [r'nacional']), (6150, [r'nacional', r'compraventa', r'vivienda'])]:
+              series(tid, pats)
+          print('### SEPE datos.gob.es')
+          d = J('https://datos.gob.es/apidata/catalog/dataset/title/paro%20registrado.json?_pageSize=20')
+          for it in (d or {}).get('result', {}).get('items', [])[:20]:
+              t = it.get('title'); t = t[0]['_value'] if isinstance(t, list) else t
+              print('  ', it.get('_about', '')[-90:], '|', str(t)[:100])
+          PY
+          python3 p.py
