@@ -6,42 +6,38 @@ jobs:
     steps:
       - run: |
           cat > p.py <<'PY'
-          import json, urllib.request, re
-          def get(u, t=60):
-              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': 'application/json, text/html, */*'})
-              return urllib.request.urlopen(r, timeout=t).read().decode('utf-8', 'replace')
+          import json, urllib.request, re, io
+          def get(u, t=90, raw=False):
+              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': '*/*'})
+              b = urllib.request.urlopen(r, timeout=t).read()
+              return b if raw else b.decode('utf-8', 'replace')
           def J(u):
               try: return json.loads(get(u))
               except Exception as e: print('  ERR', u, e); return None
           INE = 'https://servicios.ine.es/wstempus/js/ES'
-          def series(tabla, pats, maxn=6):
-              s = J(f'{INE}/SERIES_TABLA/{tabla}') or []
-              out = [x for x in s if all(re.search(p, x['Nombre'], re.I) for p in pats)]
-              print(f'### tabla {tabla}: {len(s)} series, {len(out)} coinciden')
-              for x in out[:maxn]:
-                  d = J(f'{INE}/DATOS_SERIE/{x["COD"]}?nult=2')
-                  ult = [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in (d or {}).get('Data', [])]
-                  print('  ', x['COD'], '|', x['Nombre'][:120], '|', ult)
-          series(76134, [r'variaci[oó]n anual|anual'])
-          series(65334, [r'total nacional', r'ambos sexos', r'todas las edades'])
-          series(75803, [r'total nacional', r'ambos sexos', r'todas las edades'])
-          series(80270, [r'nacional', r'general', r'anual'])
-          print('### CNTR2010 tablas PIB')
-          for x in J(f'{INE}/TABLAS_OPERACION/CNTR2010') or []:
-              if re.search(r'pib|producto interior', x['Nombre'], re.I): print('  ', x['Id'], '|', x['Nombre'][:140])
-          print('### SEG SOCIAL')
-          for u in ['https://w6.seg-social.es/PXWeb/api/v1/es', 'https://w6.seg-social.es/PXWeb/api/v1/', 'https://w6.seg-social.es/PXWeb/pxweb/es/']:
-              try: t = get(u); print(u, 'OK', len(t)); print('   ', re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', t))[:700])
-              except Exception as e: print('  ERR', u, e)
-          print('### ECB')
-          for c in ['ES', 'DE']:
-              d = J(f'https://data-api.ecb.europa.eu/service/data/IRS/M.{c}.L.L40.CI.0000.EUR.N.Z?format=jsondata&lastNObservations=3')
-              if d:
-                  obs = list(d['dataSets'][0]['series'].values())[0]['observations']; per = d['structure']['dimensions']['observation'][0]['values']
-                  print('  ', c, [(per[int(k)]['id'], v[0]) for k, v in obs.items()])
-          print('### EUROSTAT')
-          for ds, q in [('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=B9'), ('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=GD'), ('gov_10a_taxag', 'unit=PC_GDP&sector=S13_S212&na_item=D2_D5_D91_D61_M_D995'), ('gov_10q_ggnfa', 'unit=PC_GDP&sector=S13&na_item=B9&s_adj=NSA'), ('gov_10q_ggdebt', 'unit=PC_GDP&sector=S13&na_item=GD')]:
-              d = J(f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?format=JSON&lang=EN&geo=ES&{q}&lastTimePeriod=3')
-              if d: print('  ', ds, q, '->', d.get('value'), list(d['dimension']['time']['category']['index'].keys()), d.get('updated'))
+          s = J(f'{INE}/SERIES_TABLA/65334') or []
+          print('### EPA 65334 ejemplos'); [print('  ', x['COD'], '|', x['Nombre'][:130]) for x in s if re.search(r'nacional', x['Nombre'], re.I)][:1]
+          for x in [x for x in s if re.search(r'total nacional', x['Nombre'], re.I)][:12]: print('  ', x['COD'], '|', x['Nombre'][:130])
+          s = J(f'{INE}/SERIES_TABLA/67822') or []
+          print('### CNTR 67822', len(s))
+          for x in [x for x in s if re.search(r'producto interior bruto', x['Nombre'], re.I)][:12]:
+              d = J(f'{INE}/DATOS_SERIE/{x["COD"]}?nult=1'); print('  ', x['COD'], '|', x['Nombre'][:140], '|', [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in (d or {}).get('Data', [])])
+          print('### SEG SOCIAL datos.gob.es')
+          for slug in ['e05072501-afiliados-medios-de-la-seguridad-social-por-sexo-cc-aa-y-regimen', 'e05072501-afiliados-medios-de-la-seguridad-social-por-ccaa-edad-y-sexo']:
+              d = J(f'https://datos.gob.es/apidata/catalog/dataset/{slug}.json')
+              if not d: continue
+              it = d['result']['items'][0]; dist = it.get('distribution', [])
+              dist = dist if isinstance(dist, list) else [dist]
+              for x in dist:
+                  u = x.get('accessURL'); f = x.get('format', {}).get('value') if isinstance(x.get('format'), dict) else x.get('format')
+                  print('  ', slug[10:60], f, u)
+              for x in dist:
+                  u = x.get('accessURL')
+                  if u and re.search(r'csv', str(x.get('format')) + u, re.I):
+                      try:
+                          t = get(u, raw=True); print('    tamaño', len(t)); txt = t.decode('utf-8', 'replace') if t[:3] != b'\xef\xbb\xbf' else t[3:].decode('utf-8','replace')
+                          L = txt.splitlines(); print('    cab:', L[0][:300]); print('    1:', L[1][:300]); print('    ult:', L[-1][:300]); print('    filas', len(L))
+                      except Exception as e: print('    ERR', e)
+                      break
           PY
           python3 p.py
