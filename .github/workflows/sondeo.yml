@@ -5,32 +5,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          pip install -q xlrd >/dev/null 2>&1
           cat > p.py <<'PY'
-          import json, urllib.request, re
-          def get(u, t=90):
+          import json, urllib.request, re, xlrd
+          def get(u, t=90, raw=False):
               r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': '*/*'})
-              return urllib.request.urlopen(r, timeout=t).read().decode('utf-8', 'replace')
-          def J(u):
-              try: return json.loads(get(u))
-              except Exception as e: print('  ERR', u, e); return None
+              b = urllib.request.urlopen(r, timeout=t).read(); return b if raw else b.decode('utf-8', 'replace')
           INE = 'https://servicios.ine.es/wstempus/js/ES'
-          for tid in [60280, 82225]:
-              s = J(f'{INE}/SERIES_TABLA/{tid}') or []
-              print('### IPI', tid, len(s))
-              for x in [x for x in s if re.search(r'general', x['Nombre'], re.I)][:8]:
-                  d = J(f'{INE}/DATOS_SERIE/{x["COD"]}?nult=2'); print('  ', x['COD'], '|', x['Nombre'][:140], '|', [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in (d or {}).get('Data', [])])
-          s = J(f'{INE}/SERIES_TABLA/6150') or []
-          print('### ETDP total'); [print('  ', x['COD'], '|', x['Nombre']) for x in s if re.search(r'total nacional', x['Nombre'], re.I) and re.search(r'general|total\. compraventa|viviendas\. compraventa', x['Nombre'], re.I)][:6]
-          print('### ISTAC paro registrado provincias')
-          d = J('https://datos.gob.es/apidata/catalog/dataset/a05003423-paro-registrado-segun-sexos-y-grupos-de-edad-provincias-de-espana-por-meses.json')
-          if d:
-              it = d['result']['items'][0]; print('  modificado', it.get('modified'))
-              dist = it.get('distribution', []); dist = dist if isinstance(dist, list) else [dist]
-              for x in dist: print('  ', x.get('format'), x.get('accessURL'))
-          print('### SEPE página estadística')
-          for u in ['https://sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-avance/paro.html', 'https://www.mites.gob.es/es/estadisticas/mercado_trabajo/pmr/index.htm']:
-              try:
-                  t = get(u); print(u, 'OK'); print('   ', sorted(set(re.findall(r'href="([^"]+\.(?:xlsx?|csv|json))"', t)))[:12])
-              except Exception as e: print('  ERR', u, e)
+          s = json.loads(get(f'{INE}/SERIES_TABLA/60280'))
+          for x in s[:28]: print('  ', x['COD'], '|', x['Nombre'][:150])
+          for cod in [x['COD'] for x in s if re.search(r'(total|índice).*(anual)|anual', x['Nombre'], re.I)][:3]:
+              d = json.loads(get(f'{INE}/DATOS_SERIE/{cod}?nult=2')); print('  DATOS', cod, [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in d['Data']])
+          for f in ['evolparo.xls', 'evolparoseries.xls']:
+              b = get(f'https://sepe.es/SiteSepe/contenidos/que_es_el_sepe/estadisticas/datos_avance/xls/empleo/{f}', raw=True)
+              print('###', f, len(b))
+              wb = xlrd.open_workbook(file_contents=b)
+              for sh in wb.sheets()[:2]:
+                  print('  hoja', sh.name, sh.nrows, sh.ncols)
+                  for r in list(range(min(12, sh.nrows))) + list(range(max(12, sh.nrows - 4), sh.nrows)):
+                      print('   ', r, [str(c.value)[:16] for c in sh.row(r)[:9]])
           PY
           python3 p.py
