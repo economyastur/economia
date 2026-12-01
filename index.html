@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Economía · Datos de España</title>
+<meta name="description" content="Indicadores económicos de España tomados directamente de fuentes oficiales: INE, Seguridad Social, Eurostat y BCE.">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Economía">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26V6M4 26h24M9 20l6-6 5 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Economía</span>
+  </a>
+  <button id="refrescar" class="hora" aria-label="Actualizar">—</button>
+</header>
+
+<main>
+  <section id="v-inicio" class="vista activa">
+    <p class="sub">Datos de España · fuentes oficiales</p>
+    <div class="tarjetas" id="tarjetas"></div>
+
+    <h2 class="sec">Novedades</h2>
+    <ul class="novedades" id="novedades"></ul>
+
+    <p class="pie">Cada dato se toma directamente de su fuente oficial (INE, Seguridad Social, Eurostat y BCE) y se comprueba cada hora en días laborables. Toca un indicador para ver su evolución y la fuente.</p>
+  </section>
+
+  <section id="v-detalle" class="vista">
+    <a class="volver" href="#inicio">‹ Todos los datos</a>
+    <div class="det-cab">
+      <div class="det-ico" id="d-ico"></div>
+      <div><h1 id="d-titulo">—</h1><p class="sub" id="d-periodicidad"></p></div>
+    </div>
+    <div class="grande">
+      <div class="g-num" id="d-valor">—</div>
+      <div class="g-txt" id="d-periodo"></div>
+    </div>
+    <div class="panel">
+      <h3>Evolución <span class="pista">· desliza</span></h3>
+      <div id="grafica" class="grafica"></div>
+      <div class="lectura" id="lectura"></div>
+    </div>
+    <div class="panel">
+      <h3>Qué mide</h3>
+      <p class="texto" id="d-nota"></p>
+      <dl class="ficha" id="d-ficha"></dl>
+      <a class="boton" id="d-fuente" target="_blank" rel="noopener">Ver en la fuente oficial ↗</a>
+    </div>
+    <div class="panel" id="panel-hist">
+      <h3>Novedades de este indicador</h3>
+      <ul class="novedades" id="d-novedades"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

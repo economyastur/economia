@@ -22,6 +22,7 @@ async function pedir(url, { tipo = 'json', intentos = 3 } = {}) {
   throw new Error(`${ultimo.message} en ${url}`);
 }
 
+const num = v => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(v);
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 // Periodo normalizado: { p: '2026-10' | '2026-T3' | '2025', etq: 'oct 2026' | '3T 2026' | '2025' }
 const mes = (a, m) => ({ p: `${a}-${String(m).padStart(2, '0')}`, etq: `${MESES[m - 1]} ${a}` });
@@ -135,8 +136,8 @@ for (const ind of INDICADORES) {
     const antUlt = ant?.ultimo;
     let cambio = null;
     if (!antUlt) cambio = null;
-    else if (antUlt.p !== ult.p) cambio = { tipo: 'nuevo', texto: `Nuevo dato de ${ult.etq}: ${ult.v} (antes ${antUlt.etq}: ${antUlt.v})` };
-    else if (antUlt.v !== ult.v) cambio = { tipo: 'revision', texto: `Revisado ${ult.etq}: ${antUlt.v} → ${ult.v}` };
+    else if (antUlt.p !== ult.p) cambio = { tipo: 'nuevo', texto: `Nuevo dato de ${ult.etq}: ${num(ult.v)} (antes ${antUlt.etq}: ${num(antUlt.v)})` };
+    else if (antUlt.v !== ult.v) cambio = { tipo: 'revision', texto: `Revisado ${ult.etq}: ${num(antUlt.v)} → ${num(ult.v)}` };
     if (cambio) novedades.lista.unshift({ t: ahora, id: ind.id, titulo: ind.titulo, ...cambio, periodo: ult.etq, valor: ult.v });
     salida.indicadores[ind.id] = {
       ...meta, ok: true, comprobado: ahora,
