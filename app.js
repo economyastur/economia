@@ -1,10 +1,12 @@
 'use strict';
 // Economía · app web. Lee data/indicadores.json y data/novedades.json, generados por la GitHub Action.
 
-const ORDEN = ['paro', 'afiliados', 'pib', 'ipc', 'vivienda', 'prima', 'deficit', 'deuda', 'presion'];
-const ICO = { paro: '👥', afiliados: '🧾', pib: '📈', ipc: '🛒', vivienda: '🏠', prima: '🏦', deficit: '⚖️', deuda: '💶', presion: '🧮' };
+const ORDEN = ['paro', 'parored', 'afiliados', 'salario', 'pib', 'ipi', 'ipc', 'vivienda', 'compraventas', 'prima', 'deficit', 'deuda', 'presion'];
+const ICO = { paro: '👥', afiliados: '🧾', pib: '📈', ipc: '🛒', vivienda: '🏠', prima: '🏦', deficit: '⚖️', deuda: '💶', presion: '🧮', parored: '📋', salario: '💼', ipi: '🏭', compraventas: '🔑' };
 // Cómo se expresa la variación respecto al dato anterior
-const DIF = { afiliados: 'abs', prima: 'pb' }; // el resto: puntos porcentuales
+const DIF = { afiliados: 'abs', parored: 'abs', prima: 'pb', salario: 'pct', compraventas: 'pct' }; // el resto: puntos porcentuales
+// Punto con el que se compara: el anterior o, en series estacionales, el mismo periodo del año anterior
+const previoDe = (x, s, i) => x.comparar === 'interanual' ? s.find(q => q.p === s[i].p.replace(/^\d{4}/, a => String(+a - 1))) : s[i - 1];
 
 const $ = id => document.getElementById(id);
 const fmt = (v, dec) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
@@ -37,6 +39,7 @@ function variacion(x) {
   const flecha = clase === 'igual' ? '=' : d > 0 ? '▲' : '▼';
   let txt;
   if (modo === 'abs') txt = `${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d), 0)}`;
+  else if (modo === 'pct') txt = `${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d / b * 100), 1)} %`;
   else if (modo === 'pb') txt = `${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d), 0)} pb`;
   else txt = `${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d), x.dec)} pts`;
   return { clase, flecha, txt, contra: x.anterior.etq };
@@ -104,8 +107,8 @@ function grafica(x) {
   if (min >= 0 && y0 < 0) y0 = 0;
   const n = s.length, xp = i => PL + (W - PL - PR) * i / (n - 1), yp = v => PT + (H - PT - PB) * (1 - (v - y0) / (y1 - y0));
   G = { xp, yp, s };
-  const dec = x.id === 'afiliados' ? 0 : x.dec;
-  const etqY = v => x.id === 'afiliados' ? `${fmt(v / 1e6, 1)} M` : fmt(v, Math.min(dec, 1));
+  const dec = x.dec;
+  const etqY = v => max >= 1e6 ? `${fmt(v / 1e6, 1)} M` : max >= 1e5 ? `${fmt(v / 1e6, 2)} M` : fmt(v, Math.min(dec, 1));
   let g = '';
   for (let k = 0; k <= 3; k++) { const v = y0 + (y1 - y0) * k / 3; g += `<line x1="${PL}" x2="${W - PR}" y1="${yp(v)}" y2="${yp(v)}" stroke="var(--bd)"/><text x="${PL - 8}" y="${yp(v) + 6}" text-anchor="end">${etqY(v)}</text>`; }
   if (y0 < 0 && y1 > 0) g += `<line x1="${PL}" x2="${W - PR}" y1="${yp(0)}" y2="${yp(0)}" stroke="var(--tx3)" stroke-dasharray="4 4"/>`;
@@ -124,10 +127,10 @@ function cursor(x) {
   const { xp, yp, s } = G, n = s.length;
   let activo = false;
   const pintarI = i => {
-    const p = s[i], prev = s[i - 1];
+    const p = s[i], prev = previoDe(x, s, i);
     g.innerHTML = `<line x1="${xp(i)}" x2="${xp(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--tx)" stroke-width="1.2" opacity=".5"/><circle cx="${xp(i)}" cy="${yp(p.v)}" r="5.5" fill="var(--acento)" stroke="var(--s1)" stroke-width="2"/>`;
     const va = prev ? variacion({ ...x, ultimo: p, anterior: prev }) : null;
-    out.innerHTML = `<b>${p.etq}</b> · <b>${fmt(p.v, x.id === 'afiliados' ? 0 : x.dec)}</b> ${x.unidad}${va ? ` <span class="var ${va.clase}">${va.flecha} ${va.txt}</span> <span class="gris">vs ${prev.etq}</span>` : ''}${p.es != null ? `<br><span class="gris">Bono 10 años: España ${fmt(p.es, 2)} % · Alemania ${fmt(p.de, 2)} %</span>` : ''}${i === n - 1 ? ' <span class="etq">último</span>' : ''}`;
+    out.innerHTML = `<b>${p.etq}</b> · <b>${fmt(p.v, x.dec)}</b> ${x.unidad}${va ? ` <span class="var ${va.clase}">${va.flecha} ${va.txt}</span> <span class="gris">vs ${prev.etq}</span>` : ''}${p.es != null ? `<br><span class="gris">Bono 10 años: España ${fmt(p.es, 2)} % · Alemania ${fmt(p.de, 2)} %</span>` : ''}${i === n - 1 ? ' <span class="etq">último</span>' : ''}`;
     out.classList.toggle('activa', activo);
   };
   const indice = e => { const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((vx - PL) / ((W - PL - PR) / (n - 1))))); };

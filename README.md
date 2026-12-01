@@ -5,10 +5,14 @@ App web con los principales indicadores económicos de España, tomados **direct
 | Indicador | Fuente | Serie |
 |---|---|---|
 | Tasa de paro | INE · EPA | `EPA452434` |
+| Paro registrado | SEPE, publicado por el ISTAC como datos abiertos | `E59021A_000001` |
 | Afiliados a la Seguridad Social | Seguridad Social · datos abiertos (afiliación media mensual) | CSV PXWeb |
+| Coste salarial por trabajador | INE · Encuesta Trimestral de Coste Laboral | `ETCL67` |
 | Crecimiento del PIB | INE · Contabilidad Nacional Trimestral | `CNTR6654` |
+| Producción industrial | INE · Índice de Producción Industrial | `IPI15374` |
 | IPC | INE · Índice de Precios de Consumo | `IPC290750` |
 | Precio de la vivienda | INE · Índice de Precios de Vivienda | `IPV1376` |
+| Compraventa de viviendas | INE · Transmisiones de Derechos de la Propiedad | `ETDP1826` |
 | Prima de riesgo | BCE · tipos de interés a largo plazo (ES − DE) | `IRS.M.{ES,DE}.L.L40.CI.0000.EUR.N.Z` |
 | Déficit público | Eurostat | `gov_10dd_edpt1` |
 | Deuda pública | Eurostat | `gov_10q_ggdebt` |

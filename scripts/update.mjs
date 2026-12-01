@@ -61,6 +61,17 @@ async function bce(pais) {
 }
 
 // ---------- Seguridad Social: afiliados medios (datos abiertos, CSV de PXWeb) ----------
+// ---------- Paro registrado (SEPE, publicado como datos abiertos por el ISTAC) ----------
+const ISTAC_PARO = 'https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000001/~latest.csv';
+async function paroRegistrado() {
+  const buf = await pedir(ISTAC_PARO, { tipo: 'bin' });
+  const filas = new TextDecoder('utf-8').decode(buf).split(/\r?\n/)
+    .filter(l => l.includes(',España,ES,Total,_T,Total,_T,')).map(l => l.split(','))
+    .filter(f => /^\d{4}-M\d{2}$/.test(f[1]) && f[8] !== '').sort((a, b) => a[1].localeCompare(b[1]));
+  const serie = filas.slice(-60).map(f => ({ ...mes(+f[1].slice(0, 4), +f[1].slice(6)), v: Number(f[8]) }));
+  return { serie, metodo: 'Total nacional, ambos sexos, todas las edades' };
+}
+
 const SS_CSV = 'https://w6.seg-social.es/PXWeb/sq/0708f938-0031-438a-8c2d-00fdb99b16a8';
 async function afiliados() {
   const buf = await pedir(SS_CSV, { tipo: 'bin' });
@@ -84,18 +95,33 @@ const INDICADORES = [
   { id: 'paro', titulo: 'Tasa de paro', unidad: '%', dec: 2, periodicidad: 'Trimestral (EPA)', fuente: 'INE · Encuesta de Población Activa',
     url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595',
     obtener: () => ine('EPA452434') },
+  { id: 'parored', titulo: 'Paro registrado', unidad: '', dec: 0, periodicidad: 'Mensual (último día del mes)', fuente: 'SEPE · vía ISTAC (datos abiertos)', comparar: 'interanual',
+    url: 'https://www.sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-avance/datos.html',
+    nota: 'Demandantes de empleo parados inscritos en las oficinas públicas de empleo el último día del mes. No es la tasa de paro de la EPA: mide otra cosa y suele dar una cifra menor. Se compara con el mismo mes del año anterior porque el paro registrado tiene mucha estacionalidad.',
+    obtener: paroRegistrado },
   { id: 'afiliados', titulo: 'Afiliados a la Seguridad Social', unidad: '', dec: 0, periodicidad: 'Mensual (media del mes)', fuente: 'Seguridad Social · datos abiertos',
     url: 'https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8',
     nota: 'Afiliación media del mes, todos los regímenes.', obtener: afiliados },
+  { id: 'salario', titulo: 'Coste salarial', unidad: '€/mes', dec: 0, periodicidad: 'Trimestral', fuente: 'INE · Encuesta Trimestral de Coste Laboral', comparar: 'interanual',
+    url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736045053&menu=ultiDatos&idp=1254735976596',
+    nota: 'Coste salarial total por trabajador y mes (salario bruto, incluidas pagas extra y atrasos), todos los sectores. Se compara con el mismo trimestre del año anterior porque las pagas extra hacen que cada trimestre sea distinto.',
+    obtener: () => ine('ETCL67') },
   { id: 'pib', titulo: 'Crecimiento del PIB', unidad: '% interanual', dec: 1, periodicidad: 'Trimestral', fuente: 'INE · Contabilidad Nacional Trimestral',
     url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736164439&menu=ultiDatos&idp=1254735576581',
     nota: 'Volumen encadenado, corregido de estacionalidad y calendario.', obtener: () => ine('CNTR6654') },
+  { id: 'ipi', titulo: 'Producción industrial', unidad: '% anual', dec: 1, periodicidad: 'Mensual', fuente: 'INE · Índice de Producción Industrial',
+    url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736145519&menu=ultiDatos&idp=1254735976583',
+    nota: 'Variación anual del índice general (total industria), corregida de efectos estacionales y de calendario.', obtener: () => ine('IPI15374') },
   { id: 'ipc', titulo: 'IPC', unidad: '% anual', dec: 1, periodicidad: 'Mensual (adelantado y definitivo)', fuente: 'INE · Índice de Precios de Consumo',
     url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176802&menu=ultiDatos&idp=1254735976607',
     nota: 'Índice general nacional, variación anual. El último mes puede ser el indicador adelantado, que se confirma a mediados del mes siguiente.', obtener: () => ine('IPC290750', 60) },
   { id: 'vivienda', titulo: 'Precio de la vivienda', unidad: '% anual', dec: 1, periodicidad: 'Trimestral', fuente: 'INE · Índice de Precios de Vivienda',
     url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607',
     nota: 'Variación anual del índice general (vivienda nueva y de segunda mano).', obtener: () => ine('IPV1376') },
+  { id: 'compraventas', titulo: 'Compraventa de viviendas', unidad: '', dec: 0, periodicidad: 'Mensual', fuente: 'INE · Estadística de Transmisiones de Derechos de la Propiedad', comparar: 'interanual',
+    url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&menu=ultiDatos&idp=1254735576757',
+    nota: 'Número de compraventas de viviendas (libres y protegidas) inscritas en los registros de la propiedad en el mes. Refleja operaciones firmadas uno o dos meses antes. Se compara con el mismo mes del año anterior.',
+    obtener: () => ine('ETDP1826') },
   { id: 'deficit', titulo: 'Déficit público', unidad: '% del PIB', dec: 1, periodicidad: 'Anual (notificaciones de abril y octubre)', fuente: 'Eurostat · notificación de déficit y deuda',
     url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=es',
     nota: 'Necesidad de financiación de las Administraciones Públicas, cifra notificada a la UE. Se muestra en positivo.',
@@ -131,7 +157,10 @@ for (const ind of INDICADORES) {
   try {
     const r = await obtener();
     if (!r.serie?.length) throw new Error('serie vacía');
-    const ult = r.serie.at(-1), penult = r.serie.at(-2) ?? null;
+    const ult = r.serie.at(-1);
+    // Series estacionales: se comparan con el mismo periodo del año anterior
+    const pAnt = ult.p.replace(/^\d{4}/, a => String(+a - 1));
+    const penult = ind.comparar === 'interanual' ? r.serie.find(x => x.p === pAnt) ?? null : r.serie.at(-2) ?? null;
     // Detecta un dato nuevo o una revisión del último dato
     const antUlt = ant?.ultimo;
     let cambio = null;
