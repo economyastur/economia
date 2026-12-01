@@ -13,6 +13,7 @@ App web con los principales indicadores económicos de España, tomados **direct
 | IPC | INE · Índice de Precios de Consumo | `IPC290750` |
 | Precio de la vivienda | INE · Índice de Precios de Vivienda | `IPV1376` |
 | Compraventa de viviendas | INE · Transmisiones de Derechos de la Propiedad | `ETDP1826` |
+| Euríbor a 12 meses | BCE · mercado monetario (media mensual) | `FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA` |
 | Prima de riesgo | BCE · tipos de interés a largo plazo (ES − DE) | `IRS.M.{ES,DE}.L.L40.CI.0000.EUR.N.Z` |
 | Déficit público | Eurostat | `gov_10dd_edpt1` |
 | Deuda pública | Eurostat | `gov_10q_ggdebt` |

@@ -1,8 +1,8 @@
 'use strict';
 // Economía · app web. Lee data/indicadores.json y data/novedades.json, generados por la GitHub Action.
 
-const ORDEN = ['paro', 'parored', 'afiliados', 'salario', 'pib', 'ipi', 'ipc', 'vivienda', 'compraventas', 'prima', 'deficit', 'deuda', 'presion'];
-const ICO = { paro: '👥', afiliados: '🧾', pib: '📈', ipc: '🛒', vivienda: '🏠', prima: '🏦', deficit: '⚖️', deuda: '💶', presion: '🧮', parored: '📋', salario: '💼', ipi: '🏭', compraventas: '🔑' };
+const ORDEN = ['paro', 'parored', 'afiliados', 'salario', 'pib', 'ipi', 'ipc', 'vivienda', 'compraventas', 'euribor', 'prima', 'deficit', 'deuda', 'presion'];
+const ICO = { paro: '👥', afiliados: '🧾', pib: '📈', ipc: '🛒', vivienda: '🏠', prima: '🏦', deficit: '⚖️', deuda: '💶', presion: '🧮', parored: '📋', salario: '💼', ipi: '🏭', compraventas: '🔑', euribor: '📉' };
 // Cómo se expresa la variación respecto al dato anterior
 const DIF = { afiliados: 'abs', parored: 'abs', prima: 'pb', salario: 'pct', compraventas: 'pct' }; // el resto: puntos porcentuales
 // Punto con el que se compara: el anterior o, en series estacionales, el mismo periodo del año anterior

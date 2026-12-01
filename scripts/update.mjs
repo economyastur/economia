@@ -53,8 +53,9 @@ async function eurostat(ds, q) {
 }
 
 // ---------- BCE: tipos a largo plazo (convergencia), mensual ----------
-async function bce(pais) {
-  const j = await pedir(`https://data-api.ecb.europa.eu/service/data/IRS/M.${pais}.L.L40.CI.0000.EUR.N.Z?format=jsondata&startPeriod=2018-01`);
+const bce = pais => bceSerie(`IRS/M.${pais}.L.L40.CI.0000.EUR.N.Z`);
+async function bceSerie(clave) {
+  const j = await pedir(`https://data-api.ecb.europa.eu/service/data/${clave}?format=jsondata&startPeriod=2018-01`);
   const obs = Object.values(j.dataSets[0].series)[0].observations;
   const per = j.structure.dimensions.observation[0].values;
   return Object.entries(obs).map(([k, v]) => ({ t: per[+k].id, v: v[0] })).sort((a, b) => a.t.localeCompare(b.t));
@@ -122,6 +123,10 @@ const INDICADORES = [
     url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&menu=ultiDatos&idp=1254735576757',
     nota: 'Número de compraventas de viviendas (libres y protegidas) inscritas en los registros de la propiedad en el mes. Refleja operaciones firmadas uno o dos meses antes. Se compara con el mismo mes del año anterior.',
     obtener: () => ine('ETDP1826') },
+  { id: 'euribor', titulo: 'Euríbor a 12 meses', unidad: '%', dec: 3, periodicidad: 'Mensual (media del mes)', fuente: 'BCE · tipos del mercado monetario',
+    url: 'https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA',
+    nota: 'Media mensual del Euríbor a un año, el índice de referencia de la mayoría de las hipotecas a tipo variable en España.',
+    obtener: async () => ({ serie: (await bceSerie('FM/M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA')).map(x => { const [a, m] = x.t.split('-').map(Number); return { ...mes(a, m), v: Math.round(x.v * 1000) / 1000 }; }) }) },
   { id: 'deficit', titulo: 'Déficit público', unidad: '% del PIB', dec: 1, periodicidad: 'Anual (notificaciones de abril y octubre)', fuente: 'Eurostat · notificación de déficit y deuda',
     url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=es',
     nota: 'Necesidad de financiación de las Administraciones Públicas, cifra notificada a la UE. Se muestra en positivo.',
