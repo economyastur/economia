@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T20:29:24.318Z",
+ "actualizado": "2026-12-01T21:04:01.617Z",
  "indicadores": {
   "paro": {
    "id": "paro",
@@ -10,7 +10,7 @@
    "fuente": "INE · Encuesta de Población Activa",
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T3",
@@ -225,6 +225,233 @@
     }
    ]
   },
+  "parored": {
+   "id": "parored",
+   "titulo": "Paro registrado",
+   "unidad": "",
+   "dec": 0,
+   "periodicidad": "Mensual (último día del mes)",
+   "fuente": "SEPE · vía ISTAC (datos abiertos)",
+   "comparar": "interanual",
+   "url": "https://www.sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-avance/datos.html",
+   "nota": "Demandantes de empleo parados inscritos en las oficinas públicas de empleo el último día del mes. No es la tasa de paro de la EPA: mide otra cosa y suele dar una cifra menor. Se compara con el mismo mes del año anterior porque el paro registrado tiene mucha estacionalidad.",
+   "ok": true,
+   "comprobado": "2026-12-01T21:04:01.617Z",
+   "publicado_detectado": "2026-12-01T21:04:01.617Z",
+   "ultimo": {
+    "p": "2026-10",
+    "etq": "oct 2026",
+    "v": 2422633
+   },
+   "anterior": {
+    "p": "2025-10",
+    "etq": "oct 2025",
+    "v": 2443766
+   },
+   "serie": [
+    {
+     "p": "2023-07",
+     "etq": "jul 2023",
+     "v": 2677874
+    },
+    {
+     "p": "2023-08",
+     "etq": "ago 2023",
+     "v": 2702700
+    },
+    {
+     "p": "2023-09",
+     "etq": "sep 2023",
+     "v": 2722468
+    },
+    {
+     "p": "2023-10",
+     "etq": "oct 2023",
+     "v": 2759404
+    },
+    {
+     "p": "2023-11",
+     "etq": "nov 2023",
+     "v": 2734831
+    },
+    {
+     "p": "2023-12",
+     "etq": "dic 2023",
+     "v": 2707456
+    },
+    {
+     "p": "2024-01",
+     "etq": "ene 2024",
+     "v": 2767860
+    },
+    {
+     "p": "2024-02",
+     "etq": "feb 2024",
+     "v": 2760408
+    },
+    {
+     "p": "2024-03",
+     "etq": "mar 2024",
+     "v": 2727003
+    },
+    {
+     "p": "2024-04",
+     "etq": "abr 2024",
+     "v": 2666500
+    },
+    {
+     "p": "2024-05",
+     "etq": "may 2024",
+     "v": 2607850
+    },
+    {
+     "p": "2024-06",
+     "etq": "jun 2024",
+     "v": 2561067
+    },
+    {
+     "p": "2024-07",
+     "etq": "jul 2024",
+     "v": 2550237
+    },
+    {
+     "p": "2024-08",
+     "etq": "ago 2024",
+     "v": 2572121
+    },
+    {
+     "p": "2024-09",
+     "etq": "sep 2024",
+     "v": 2575285
+    },
+    {
+     "p": "2024-10",
+     "etq": "oct 2024",
+     "v": 2602054
+    },
+    {
+     "p": "2024-11",
+     "etq": "nov 2024",
+     "v": 2586018
+    },
+    {
+     "p": "2024-12",
+     "etq": "dic 2024",
+     "v": 2560718
+    },
+    {
+     "p": "2025-01",
+     "etq": "ene 2025",
+     "v": 2599443
+    },
+    {
+     "p": "2025-02",
+     "etq": "feb 2025",
+     "v": 2593449
+    },
+    {
+     "p": "2025-03",
+     "etq": "mar 2025",
+     "v": 2580138
+    },
+    {
+     "p": "2025-04",
+     "etq": "abr 2025",
+     "v": 2512718
+    },
+    {
+     "p": "2025-05",
+     "etq": "may 2025",
+     "v": 2454883
+    },
+    {
+     "p": "2025-06",
+     "etq": "jun 2025",
+     "v": 2405963
+    },
+    {
+     "p": "2025-07",
+     "etq": "jul 2025",
+     "v": 2404606
+    },
+    {
+     "p": "2025-08",
+     "etq": "ago 2025",
+     "v": 2426511
+    },
+    {
+     "p": "2025-09",
+     "etq": "sep 2025",
+     "v": 2421665
+    },
+    {
+     "p": "2025-10",
+     "etq": "oct 2025",
+     "v": 2443766
+    },
+    {
+     "p": "2025-11",
+     "etq": "nov 2025",
+     "v": 2424961
+    },
+    {
+     "p": "2025-12",
+     "etq": "dic 2025",
+     "v": 2408670
+    },
+    {
+     "p": "2026-01",
+     "etq": "ene 2026",
+     "v": 2439062
+    },
+    {
+     "p": "2026-02",
+     "etq": "feb 2026",
+     "v": 2442646
+    },
+    {
+     "p": "2026-03",
+     "etq": "mar 2026",
+     "v": 2419712
+    },
+    {
+     "p": "2026-04",
+     "etq": "abr 2026",
+     "v": 2357044
+    },
+    {
+     "p": "2026-05",
+     "etq": "may 2026",
+     "v": 2320721
+    },
+    {
+     "p": "2026-06",
+     "etq": "jun 2026",
+     "v": 2291982
+    },
+    {
+     "p": "2026-07",
+     "etq": "jul 2026",
+     "v": 2311499
+    },
+    {
+     "p": "2026-08",
+     "etq": "ago 2026",
+     "v": 2355918
+    },
+    {
+     "p": "2026-09",
+     "etq": "sep 2026",
+     "v": 2379505
+    },
+    {
+     "p": "2026-10",
+     "etq": "oct 2026",
+     "v": 2422633
+    }
+   ],
+   "metodo": "Total nacional, ambos sexos, todas las edades"
+  },
   "afiliados": {
    "id": "afiliados",
    "titulo": "Afiliados a la Seguridad Social",
@@ -235,7 +462,7 @@
    "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8",
    "nota": "Afiliación media del mes, todos los regímenes.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-10",
@@ -451,6 +678,232 @@
    ],
    "metodo": "fila total"
   },
+  "salario": {
+   "id": "salario",
+   "titulo": "Coste salarial",
+   "unidad": "€/mes",
+   "dec": 0,
+   "periodicidad": "Trimestral",
+   "fuente": "INE · Encuesta Trimestral de Coste Laboral",
+   "comparar": "interanual",
+   "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736045053&menu=ultiDatos&idp=1254735976596",
+   "nota": "Coste salarial total por trabajador y mes (salario bruto, incluidas pagas extra y atrasos), todos los sectores. Se compara con el mismo trimestre del año anterior porque las pagas extra hacen que cada trimestre sea distinto.",
+   "ok": true,
+   "comprobado": "2026-12-01T21:04:01.617Z",
+   "publicado_detectado": "2026-12-01T21:04:01.617Z",
+   "ultimo": {
+    "p": "2026-T2",
+    "etq": "2T 2026",
+    "v": 2512.68
+   },
+   "anterior": {
+    "p": "2025-T2",
+    "etq": "2T 2025",
+    "v": 2416.5
+   },
+   "serie": [
+    {
+     "p": "2016-T3",
+     "etq": "3T 2016",
+     "v": 1804.01
+    },
+    {
+     "p": "2016-T4",
+     "etq": "4T 2016",
+     "v": 2010.73
+    },
+    {
+     "p": "2017-T1",
+     "etq": "1T 2017",
+     "v": 1829.13
+    },
+    {
+     "p": "2017-T2",
+     "etq": "2T 2017",
+     "v": 1942.01
+    },
+    {
+     "p": "2017-T3",
+     "etq": "3T 2017",
+     "v": 1809.12
+    },
+    {
+     "p": "2017-T4",
+     "etq": "4T 2017",
+     "v": 2020.14
+    },
+    {
+     "p": "2018-T1",
+     "etq": "1T 2018",
+     "v": 1844.24
+    },
+    {
+     "p": "2018-T2",
+     "etq": "2T 2018",
+     "v": 1951.81
+    },
+    {
+     "p": "2018-T3",
+     "etq": "3T 2018",
+     "v": 1842.62
+    },
+    {
+     "p": "2018-T4",
+     "etq": "4T 2018",
+     "v": 2039.01
+    },
+    {
+     "p": "2019-T1",
+     "etq": "1T 2019",
+     "v": 1876.19
+    },
+    {
+     "p": "2019-T2",
+     "etq": "2T 2019",
+     "v": 1992.18
+    },
+    {
+     "p": "2019-T3",
+     "etq": "3T 2019",
+     "v": 1876.95
+    },
+    {
+     "p": "2019-T4",
+     "etq": "4T 2019",
+     "v": 2075.43
+    },
+    {
+     "p": "2020-T1",
+     "etq": "1T 2020",
+     "v": 1889.78
+    },
+    {
+     "p": "2020-T2",
+     "etq": "2T 2020",
+     "v": 1804.08
+    },
+    {
+     "p": "2020-T3",
+     "etq": "3T 2020",
+     "v": 1859.12
+    },
+    {
+     "p": "2020-T4",
+     "etq": "4T 2020",
+     "v": 2061.32
+    },
+    {
+     "p": "2021-T1",
+     "etq": "1T 2021",
+     "v": 1907.82
+    },
+    {
+     "p": "2021-T2",
+     "etq": "2T 2021",
+     "v": 2064.37
+    },
+    {
+     "p": "2021-T3",
+     "etq": "3T 2021",
+     "v": 1952.37
+    },
+    {
+     "p": "2021-T4",
+     "etq": "4T 2021",
+     "v": 2165.79
+    },
+    {
+     "p": "2022-T1",
+     "etq": "1T 2022",
+     "v": 2006.61
+    },
+    {
+     "p": "2022-T2",
+     "etq": "2T 2022",
+     "v": 2153.88
+    },
+    {
+     "p": "2022-T3",
+     "etq": "3T 2022",
+     "v": 2032.05
+    },
+    {
+     "p": "2022-T4",
+     "etq": "4T 2022",
+     "v": 2268
+    },
+    {
+     "p": "2023-T1",
+     "etq": "1T 2023",
+     "v": 2126.63
+    },
+    {
+     "p": "2023-T2",
+     "etq": "2T 2023",
+     "v": 2262.63
+    },
+    {
+     "p": "2023-T3",
+     "etq": "3T 2023",
+     "v": 2117.8
+    },
+    {
+     "p": "2023-T4",
+     "etq": "4T 2023",
+     "v": 2359.38
+    },
+    {
+     "p": "2024-T1",
+     "etq": "1T 2024",
+     "v": 2206.06
+    },
+    {
+     "p": "2024-T2",
+     "etq": "2T 2024",
+     "v": 2353.59
+    },
+    {
+     "p": "2024-T3",
+     "etq": "3T 2024",
+     "v": 2205.43
+    },
+    {
+     "p": "2024-T4",
+     "etq": "4T 2024",
+     "v": 2442.32
+    },
+    {
+     "p": "2025-T1",
+     "etq": "1T 2025",
+     "v": 2290.46
+    },
+    {
+     "p": "2025-T2",
+     "etq": "2T 2025",
+     "v": 2416.5
+    },
+    {
+     "p": "2025-T3",
+     "etq": "3T 2025",
+     "v": 2268
+    },
+    {
+     "p": "2025-T4",
+     "etq": "4T 2025",
+     "v": 2531.22
+    },
+    {
+     "p": "2026-T1",
+     "etq": "1T 2026",
+     "v": 2403.8
+    },
+    {
+     "p": "2026-T2",
+     "etq": "2T 2026",
+     "v": 2512.68
+    }
+   ]
+  },
   "pib": {
    "id": "pib",
    "titulo": "Crecimiento del PIB",
@@ -461,7 +914,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736164439&menu=ultiDatos&idp=1254735576581",
    "nota": "Volumen encadenado, corregido de estacionalidad y calendario.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T3",
@@ -676,6 +1129,231 @@
     }
    ]
   },
+  "ipi": {
+   "id": "ipi",
+   "titulo": "Producción industrial",
+   "unidad": "% anual",
+   "dec": 1,
+   "periodicidad": "Mensual",
+   "fuente": "INE · Índice de Producción Industrial",
+   "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736145519&menu=ultiDatos&idp=1254735976583",
+   "nota": "Variación anual del índice general (total industria), corregida de efectos estacionales y de calendario.",
+   "ok": true,
+   "comprobado": "2026-12-01T21:04:01.617Z",
+   "publicado_detectado": "2026-12-01T21:04:01.617Z",
+   "ultimo": {
+    "p": "2026-09",
+    "etq": "sep 2026",
+    "v": 2
+   },
+   "anterior": {
+    "p": "2026-08",
+    "etq": "ago 2026",
+    "v": 1.3
+   },
+   "serie": [
+    {
+     "p": "2023-06",
+     "etq": "jun 2023",
+     "v": -2.1
+    },
+    {
+     "p": "2023-07",
+     "etq": "jul 2023",
+     "v": -2.1
+    },
+    {
+     "p": "2023-08",
+     "etq": "ago 2023",
+     "v": -3.3
+    },
+    {
+     "p": "2023-09",
+     "etq": "sep 2023",
+     "v": -2.8
+    },
+    {
+     "p": "2023-10",
+     "etq": "oct 2023",
+     "v": -1.7
+    },
+    {
+     "p": "2023-11",
+     "etq": "nov 2023",
+     "v": 0
+    },
+    {
+     "p": "2023-12",
+     "etq": "dic 2023",
+     "v": -2
+    },
+    {
+     "p": "2024-01",
+     "etq": "ene 2024",
+     "v": 0.6
+    },
+    {
+     "p": "2024-02",
+     "etq": "feb 2024",
+     "v": 3
+    },
+    {
+     "p": "2024-03",
+     "etq": "mar 2024",
+     "v": -1.2
+    },
+    {
+     "p": "2024-04",
+     "etq": "abr 2024",
+     "v": -0.2
+    },
+    {
+     "p": "2024-05",
+     "etq": "may 2024",
+     "v": -0.2
+    },
+    {
+     "p": "2024-06",
+     "etq": "jun 2024",
+     "v": 0.1
+    },
+    {
+     "p": "2024-07",
+     "etq": "jul 2024",
+     "v": -0.7
+    },
+    {
+     "p": "2024-08",
+     "etq": "ago 2024",
+     "v": -0.6
+    },
+    {
+     "p": "2024-09",
+     "etq": "sep 2024",
+     "v": 0.6
+    },
+    {
+     "p": "2024-10",
+     "etq": "oct 2024",
+     "v": 2.4
+    },
+    {
+     "p": "2024-11",
+     "etq": "nov 2024",
+     "v": -1.1
+    },
+    {
+     "p": "2024-12",
+     "etq": "dic 2024",
+     "v": 2.3
+    },
+    {
+     "p": "2025-01",
+     "etq": "ene 2025",
+     "v": -0.9
+    },
+    {
+     "p": "2025-02",
+     "etq": "feb 2025",
+     "v": -1.4
+    },
+    {
+     "p": "2025-03",
+     "etq": "mar 2025",
+     "v": 0.7
+    },
+    {
+     "p": "2025-04",
+     "etq": "abr 2025",
+     "v": 0.6
+    },
+    {
+     "p": "2025-05",
+     "etq": "may 2025",
+     "v": 1.5
+    },
+    {
+     "p": "2025-06",
+     "etq": "jun 2025",
+     "v": 2
+    },
+    {
+     "p": "2025-07",
+     "etq": "jul 2025",
+     "v": 2.5
+    },
+    {
+     "p": "2025-08",
+     "etq": "ago 2025",
+     "v": 3.3
+    },
+    {
+     "p": "2025-09",
+     "etq": "sep 2025",
+     "v": 1.5
+    },
+    {
+     "p": "2025-10",
+     "etq": "oct 2025",
+     "v": 1
+    },
+    {
+     "p": "2025-11",
+     "etq": "nov 2025",
+     "v": 4.6
+    },
+    {
+     "p": "2025-12",
+     "etq": "dic 2025",
+     "v": -0.1
+    },
+    {
+     "p": "2026-01",
+     "etq": "ene 2026",
+     "v": 0.1
+    },
+    {
+     "p": "2026-02",
+     "etq": "feb 2026",
+     "v": -0.8
+    },
+    {
+     "p": "2026-03",
+     "etq": "mar 2026",
+     "v": 2.2
+    },
+    {
+     "p": "2026-04",
+     "etq": "abr 2026",
+     "v": 2.2
+    },
+    {
+     "p": "2026-05",
+     "etq": "may 2026",
+     "v": 3
+    },
+    {
+     "p": "2026-06",
+     "etq": "jun 2026",
+     "v": 1.2
+    },
+    {
+     "p": "2026-07",
+     "etq": "jul 2026",
+     "v": 2.3
+    },
+    {
+     "p": "2026-08",
+     "etq": "ago 2026",
+     "v": 1.3
+    },
+    {
+     "p": "2026-09",
+     "etq": "sep 2026",
+     "v": 2
+    }
+   ]
+  },
   "ipc": {
    "id": "ipc",
    "titulo": "IPC",
@@ -686,7 +1364,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176802&menu=ultiDatos&idp=1254735976607",
    "nota": "Índice general nacional, variación anual. El último mes puede ser el indicador adelantado, que se confirma a mediados del mes siguiente.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-11",
@@ -911,7 +1589,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607",
    "nota": "Variación anual del índice general (vivienda nueva y de segunda mano).",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T2",
@@ -1126,6 +1804,232 @@
     }
    ]
   },
+  "compraventas": {
+   "id": "compraventas",
+   "titulo": "Compraventa de viviendas",
+   "unidad": "",
+   "dec": 0,
+   "periodicidad": "Mensual",
+   "fuente": "INE · Estadística de Transmisiones de Derechos de la Propiedad",
+   "comparar": "interanual",
+   "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&menu=ultiDatos&idp=1254735576757",
+   "nota": "Número de compraventas de viviendas (libres y protegidas) inscritas en los registros de la propiedad en el mes. Refleja operaciones firmadas uno o dos meses antes. Se compara con el mismo mes del año anterior.",
+   "ok": true,
+   "comprobado": "2026-12-01T21:04:01.617Z",
+   "publicado_detectado": "2026-12-01T21:04:01.617Z",
+   "ultimo": {
+    "p": "2026-09",
+    "etq": "sep 2026",
+    "v": 54548
+   },
+   "anterior": {
+    "p": "2025-09",
+    "etq": "sep 2025",
+    "v": 63018
+   },
+   "serie": [
+    {
+     "p": "2023-06",
+     "etq": "jun 2023",
+     "v": 53367
+    },
+    {
+     "p": "2023-07",
+     "etq": "jul 2023",
+     "v": 47984
+    },
+    {
+     "p": "2023-08",
+     "etq": "ago 2023",
+     "v": 49014
+    },
+    {
+     "p": "2023-09",
+     "etq": "sep 2023",
+     "v": 43739
+    },
+    {
+     "p": "2023-10",
+     "etq": "oct 2023",
+     "v": 45879
+    },
+    {
+     "p": "2023-11",
+     "etq": "nov 2023",
+     "v": 47203
+    },
+    {
+     "p": "2023-12",
+     "etq": "dic 2023",
+     "v": 36560
+    },
+    {
+     "p": "2024-01",
+     "etq": "ene 2024",
+     "v": 54635
+    },
+    {
+     "p": "2024-02",
+     "etq": "feb 2024",
+     "v": 52402
+    },
+    {
+     "p": "2024-03",
+     "etq": "mar 2024",
+     "v": 44664
+    },
+    {
+     "p": "2024-04",
+     "etq": "abr 2024",
+     "v": 53118
+    },
+    {
+     "p": "2024-05",
+     "etq": "may 2024",
+     "v": 43717
+    },
+    {
+     "p": "2024-06",
+     "etq": "jun 2024",
+     "v": 50081
+    },
+    {
+     "p": "2024-07",
+     "etq": "jul 2024",
+     "v": 56942
+    },
+    {
+     "p": "2024-08",
+     "etq": "ago 2024",
+     "v": 49363
+    },
+    {
+     "p": "2024-09",
+     "etq": "sep 2024",
+     "v": 61472
+    },
+    {
+     "p": "2024-10",
+     "etq": "oct 2024",
+     "v": 69501
+    },
+    {
+     "p": "2024-11",
+     "etq": "nov 2024",
+     "v": 54310
+    },
+    {
+     "p": "2024-12",
+     "etq": "dic 2024",
+     "v": 50196
+    },
+    {
+     "p": "2025-01",
+     "etq": "ene 2025",
+     "v": 60514
+    },
+    {
+     "p": "2025-02",
+     "etq": "feb 2025",
+     "v": 59996
+    },
+    {
+     "p": "2025-03",
+     "etq": "mar 2025",
+     "v": 62676
+    },
+    {
+     "p": "2025-04",
+     "etq": "abr 2025",
+     "v": 54209
+    },
+    {
+     "p": "2025-05",
+     "etq": "may 2025",
+     "v": 60900
+    },
+    {
+     "p": "2025-06",
+     "etq": "jun 2025",
+     "v": 58369
+    },
+    {
+     "p": "2025-07",
+     "etq": "jul 2025",
+     "v": 64722
+    },
+    {
+     "p": "2025-08",
+     "etq": "ago 2025",
+     "v": 47708
+    },
+    {
+     "p": "2025-09",
+     "etq": "sep 2025",
+     "v": 63018
+    },
+    {
+     "p": "2025-10",
+     "etq": "oct 2025",
+     "v": 67222
+    },
+    {
+     "p": "2025-11",
+     "etq": "nov 2025",
+     "v": 57937
+    },
+    {
+     "p": "2025-12",
+     "etq": "dic 2025",
+     "v": 54272
+    },
+    {
+     "p": "2026-01",
+     "etq": "ene 2026",
+     "v": 57489
+    },
+    {
+     "p": "2026-02",
+     "etq": "feb 2026",
+     "v": 59689
+    },
+    {
+     "p": "2026-03",
+     "etq": "mar 2026",
+     "v": 61295
+    },
+    {
+     "p": "2026-04",
+     "etq": "abr 2026",
+     "v": 53241
+    },
+    {
+     "p": "2026-05",
+     "etq": "may 2026",
+     "v": 56462
+    },
+    {
+     "p": "2026-06",
+     "etq": "jun 2026",
+     "v": 59288
+    },
+    {
+     "p": "2026-07",
+     "etq": "jul 2026",
+     "v": 61417
+    },
+    {
+     "p": "2026-08",
+     "etq": "ago 2026",
+     "v": 49319
+    },
+    {
+     "p": "2026-09",
+     "etq": "sep 2026",
+     "v": 54548
+    }
+   ]
+  },
   "deficit": {
    "id": "deficit",
    "titulo": "Déficit público",
@@ -1136,7 +2040,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=es",
    "nota": "Necesidad de financiación de las Administraciones Públicas, cifra notificada a la UE. Se muestra en positivo.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2025",
@@ -1217,7 +2121,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=es",
    "nota": "Deuda según el Protocolo de Déficit Excesivo.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T2",
@@ -1443,7 +2347,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=es",
    "nota": "Impuestos y cotizaciones sociales netas sobre el PIB.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2025",
@@ -1524,7 +2428,7 @@
    "url": "https://data.ecb.europa.eu/data/datasets/IRS",
    "nota": "Diferencia entre la rentabilidad media mensual del bono a 10 años de España y la de Alemania, en puntos básicos.",
    "ok": true,
-   "comprobado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-01T21:04:01.617Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-10",
