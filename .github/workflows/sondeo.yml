@@ -8,37 +8,40 @@ jobs:
           cat > p.py <<'PY'
           import json, urllib.request, re
           def get(u, t=60):
-              r = urllib.request.Request(u, headers={'User-Agent': 'Economia/1.0', 'Accept': 'application/json'})
+              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': 'application/json, text/html, */*'})
               return urllib.request.urlopen(r, timeout=t).read().decode('utf-8', 'replace')
           def J(u):
               try: return json.loads(get(u))
               except Exception as e: print('  ERR', u, e); return None
           INE = 'https://servicios.ine.es/wstempus/js/ES'
-          print('### IPC serie IPC251856'); d = J(f'{INE}/DATOS_SERIE/IPC251856?nult=3'); print(json.dumps(d, ensure_ascii=False)[:600])
-          for op, kws in [('EPA', ['tasas de paro', 'tasa de paro']), ('CNTR', ['pib', 'producto interior']), ('IPV', ['índice', 'indices']), ('IPC', ['índices nacionales', 'general nacional']), ('IA', [''])]:
-              print('### TABLAS', op)
-              t = J(f'{INE}/TABLAS_OPERACION/{op}')
-              if not t: continue
-              for x in t:
-                  n = x.get('Nombre', '')
-                  if any(k in n.lower() for k in kws): print('  ', x.get('Id'), '|', n[:150])
-          print('### OPERACIONES con adelantado/IPC/paro/afili')
-          for o in J(f'{INE}/OPERACIONES_DISPONIBLES') or []:
-              n = o.get('Nombre','')
-              if re.search(r'adelant|precios de consumo|vivienda|contabilidad nacional trimestral|población activa', n, re.I): print('  ', o.get('Id'), o.get('Codigo'), o.get('Cod_IOE'), '|', n)
-          print('### SEG SOCIAL PXWEB')
-          for u in ['https://w6.seg-social.es/PXWeb/api/v1/es/', 'https://w6.seg-social.es/PXWeb/api/v1/es/Afiliados%20en%20alta%20laboral']:
-              try: print(u, get(u)[:800])
+          def series(tabla, pats, maxn=6):
+              s = J(f'{INE}/SERIES_TABLA/{tabla}') or []
+              out = [x for x in s if all(re.search(p, x['Nombre'], re.I) for p in pats)]
+              print(f'### tabla {tabla}: {len(s)} series, {len(out)} coinciden')
+              for x in out[:maxn]:
+                  d = J(f'{INE}/DATOS_SERIE/{x["COD"]}?nult=2')
+                  ult = [(v['Anyo'], v['FK_Periodo'], v['Valor']) for v in (d or {}).get('Data', [])]
+                  print('  ', x['COD'], '|', x['Nombre'][:120], '|', ult)
+          series(76134, [r'variaci[oó]n anual|anual'])
+          series(65334, [r'total nacional', r'ambos sexos', r'todas las edades'])
+          series(75803, [r'total nacional', r'ambos sexos', r'todas las edades'])
+          series(80270, [r'nacional', r'general', r'anual'])
+          print('### CNTR2010 tablas PIB')
+          for x in J(f'{INE}/TABLAS_OPERACION/CNTR2010') or []:
+              if re.search(r'pib|producto interior', x['Nombre'], re.I): print('  ', x['Id'], '|', x['Nombre'][:140])
+          print('### SEG SOCIAL')
+          for u in ['https://w6.seg-social.es/PXWeb/api/v1/es', 'https://w6.seg-social.es/PXWeb/api/v1/', 'https://w6.seg-social.es/PXWeb/pxweb/es/']:
+              try: t = get(u); print(u, 'OK', len(t)); print('   ', re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', t))[:700])
               except Exception as e: print('  ERR', u, e)
-          print('### ECB IRS')
+          print('### ECB')
           for c in ['ES', 'DE']:
-              try: print(c, get(f'https://data-api.ecb.europa.eu/service/data/IRS/M.{c}.L.L40.CI.0000.EUR.N.Z?format=csvdata&lastNObservations=3')[-400:])
-              except Exception as e: print('  ERR', e)
+              d = J(f'https://data-api.ecb.europa.eu/service/data/IRS/M.{c}.L.L40.CI.0000.EUR.N.Z?format=jsondata&lastNObservations=3')
+              if d:
+                  obs = list(d['dataSets'][0]['series'].values())[0]['observations']; per = d['structure']['dimensions']['observation'][0]['values']
+                  print('  ', c, [(per[int(k)]['id'], v[0]) for k, v in obs.items()])
           print('### EUROSTAT')
-          for ds, q in [('gov_10dd_edpt1', 'geo=ES&unit=PC_GDP&sector=S13&na_item=B9&lastTimePeriod=3'), ('gov_10dd_edpt1', 'geo=ES&unit=PC_GDP&sector=S13&na_item=GD&lastTimePeriod=3'), ('gov_10a_taxag', 'geo=ES&unit=PC_GDP&sector=S13_S212&na_item=D2_D5_D91_D61_M_D995&lastTimePeriod=3'), ('gov_10q_ggdebt', 'geo=ES&unit=PC_GDP&sector=S13&na_item=GD&lastTimePeriod=3')]:
-              try:
-                  d = json.loads(get(f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?format=JSON&lang=ES&{q}'))
-                  print(ds, q, '->', d.get('label'), d.get('value'), d['dimension']['time']['category']['index'], d.get('updated'))
-              except Exception as e: print('  ERR', ds, e)
+          for ds, q in [('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=B9'), ('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=GD'), ('gov_10a_taxag', 'unit=PC_GDP&sector=S13_S212&na_item=D2_D5_D91_D61_M_D995'), ('gov_10q_ggnfa', 'unit=PC_GDP&sector=S13&na_item=B9&s_adj=NSA'), ('gov_10q_ggdebt', 'unit=PC_GDP&sector=S13&na_item=GD')]:
+              d = J(f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?format=JSON&lang=EN&geo=ES&{q}&lastTimePeriod=3')
+              if d: print('  ', ds, q, '->', d.get('value'), list(d['dimension']['time']['category']['index'].keys()), d.get('updated'))
           PY
           python3 p.py
