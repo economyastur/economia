@@ -90,7 +90,7 @@ function pintarDetalle(id) {
     ...(!x.ok ? [['Aviso', `La última consulta falló (${x.error}); se muestra el último dato válido.`]] : []),
   ].map(([a, b]) => `<dt>${a}</dt><dd>${b ?? '—'}</dd>`).join('');
   $('d-fuente').href = x.url;
-  $('grafica').innerHTML = grafica(x);
+  $('grafica').innerHTML = grafica(x) + (x.comparar === 'interanual' ? `<div class="leyenda"><span><i class="l-dato"></i>Dato de cada ${/T\d$/.test(x.ultimo?.p ?? '') ? 'trimestre' : 'mes'}</span><span><i class="l-tend"></i>Tendencia (sin estacionalidad)</span></div>` : '');
   cursor(x);
   const nov = estado.nov.filter(n => n.id === id);
   $('d-novedades').innerHTML = novedadesHTML(nov.slice(0, 10));
@@ -99,6 +99,12 @@ function pintarDetalle(id) {
 // ---------- gráfica con cursor ----------
 const W = 640, H = 230, PL = 64, PR = 10, PT = 10, PB = 30;
 let G = null;
+// Tendencia de las series estacionales: media de los últimos 12 meses o 4 trimestres
+function tendencia(x, s) {
+  if (x.comparar !== 'interanual') return null;
+  const k = /T\d$/.test(s.at(-1)?.p ?? '') ? 4 : 12;
+  return s.map((_, i) => i < k - 1 ? null : s.slice(i - k + 1, i + 1).reduce((a, p) => a + p.v, 0) / k);
+}
 function grafica(x) {
   const s = x.serie ?? []; if (s.length < 2) return '<p class="gris">Sin suficientes datos.</p>';
   const vals = s.map(p => p.v), min = Math.min(...vals), max = Math.max(...vals);
@@ -106,7 +112,8 @@ function grafica(x) {
   let y0 = min - pad, y1 = max + pad;
   if (min >= 0 && y0 < 0) y0 = 0;
   const n = s.length, xp = i => PL + (W - PL - PR) * i / (n - 1), yp = v => PT + (H - PT - PB) * (1 - (v - y0) / (y1 - y0));
-  G = { xp, yp, s };
+  const tend = tendencia(x, s);
+  G = { xp, yp, s, tend };
   const dec = x.dec;
   const etqY = v => max >= 1e6 ? `${fmt(v / 1e6, 1)} M` : max >= 1e5 ? `${fmt(v / 1e6, 2)} M` : fmt(v, Math.min(dec, 1));
   let g = '';
@@ -117,20 +124,21 @@ function grafica(x) {
   const area = `M${xp(0)},${yp(Math.max(y0, 0) === y0 ? y0 : 0)}L${s.map((p, i) => `${xp(i)},${yp(p.v)}`).join('L')}L${xp(n - 1)},${yp(Math.max(y0, 0) === y0 ? y0 : 0)}Z`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de ${x.titulo}">${g}
     <path d="${area}" fill="var(--acento)" opacity=".10"/>
-    <polyline points="${s.map((p, i) => `${xp(i)},${yp(p.v)}`).join(' ')}" fill="none" stroke="var(--acento)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${s.map((p, i) => `${xp(i)},${yp(p.v)}`).join(' ')}" fill="none" stroke="var(--acento)" stroke-width="${tend ? 1.6 : 2.6}" opacity="${tend ? .4 : 1}" stroke-linejoin="round" stroke-linecap="round"/>
+    ${tend ? `<polyline points="${tend.map((v, i) => v == null ? null : `${xp(i)},${yp(v)}`).filter(Boolean).join(' ')}" fill="none" stroke="var(--tx)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
     <circle cx="${xp(n - 1)}" cy="${yp(s.at(-1).v)}" r="5" fill="var(--acento)"/></svg>`;
 }
 function cursor(x) {
   const svg = $('grafica').querySelector('svg'), out = $('lectura');
   if (!svg || !G) { out.innerHTML = ''; return; }
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); svg.appendChild(g);
-  const { xp, yp, s } = G, n = s.length;
+  const { xp, yp, s, tend } = G, n = s.length;
   let activo = false;
   const pintarI = i => {
     const p = s[i], prev = previoDe(x, s, i);
     g.innerHTML = `<line x1="${xp(i)}" x2="${xp(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--tx)" stroke-width="1.2" opacity=".5"/><circle cx="${xp(i)}" cy="${yp(p.v)}" r="5.5" fill="var(--acento)" stroke="var(--s1)" stroke-width="2"/>`;
     const va = prev ? variacion({ ...x, ultimo: p, anterior: prev }) : null;
-    out.innerHTML = `<b>${p.etq}</b> · <b>${fmt(p.v, x.dec)}</b> ${x.unidad}${va ? ` <span class="var ${va.clase}">${va.flecha} ${va.txt}</span> <span class="gris">vs ${prev.etq}</span>` : ''}${p.es != null ? `<br><span class="gris">Bono 10 años: España ${fmt(p.es, 2)} % · Alemania ${fmt(p.de, 2)} %</span>` : ''}${i === n - 1 ? ' <span class="etq">último</span>' : ''}`;
+    out.innerHTML = `<b>${p.etq}</b> · <b>${fmt(p.v, x.dec)}</b> ${x.unidad}${va ? ` <span class="var ${va.clase}">${va.flecha} ${va.txt}</span> <span class="gris">vs ${prev.etq}</span>` : ''}${tend?.[i] != null ? `<br><span class="gris">Tendencia (media ${/T\d$/.test(p.p) ? 'de 4 trimestres' : 'de 12 meses'}): ${fmt(tend[i], x.dec)} ${x.unidad}</span>` : ''}${p.es != null ? `<br><span class="gris">Bono 10 años: España ${fmt(p.es, 2)} % · Alemania ${fmt(p.de, 2)} %</span>` : ''}${i === n - 1 ? ' <span class="etq">último</span>' : ''}`;
     out.classList.toggle('activa', activo);
   };
   const indice = e => { const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(n - 1, Math.round((vx - PL) / ((W - PL - PR) / (n - 1))))); };

@@ -78,3 +78,8 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
 .lectura .gris { color: var(--tx3); }
 
 @media (min-width: 700px) { .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; font-size: 12.5px; color: var(--tx3); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--tx); border-radius: 2px; }
+.leyenda i.l-dato { border-top: 2px solid var(--acento); opacity: .5; }
