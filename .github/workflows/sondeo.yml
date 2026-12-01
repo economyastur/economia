@@ -5,24 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          pip install -q xlrd >/dev/null 2>&1
           cat > p.py <<'PY'
-          import json, urllib.request, csv, io
+          import urllib.request, xlrd
           def get(u, t=90):
-              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0', 'Accept': '*/*'})
-              return urllib.request.urlopen(r, timeout=t).read().decode('utf-8', 'replace')
-          B='https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000001'
-          try:
-              print(get(B+'?lang=es')[:1500])
-          except Exception as e: print('ERR base', e)
-          for v in ['~latest','1.64']:
+              r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Economia/1.0'})
+              return urllib.request.urlopen(r, timeout=t).read()
+          t = get('https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000001/~latest.csv').decode()
+          r = sorted([l.split(',') for l in t.splitlines() if ',España,ES,Total,_T,Total,_T,' in l], key=lambda x: x[1])
+          print('ISTAC', [(x[1], x[8]) for x in r[-4:]])
+          for f in ['evolparo.xls','evolparoseries.xls']:
               try:
-                  t = get(f'{B}/{v}.csv'); L = t.splitlines(); print('###', v, len(L)); print(L[0][:300])
-                  r = [l for l in L if 'ES' in l.split(',')[0:3] or l.startswith('"ES"') or ',ES,' in l]
-                  print(len(r)); print('\n'.join(r[:3])); print('\n'.join(sorted(r)[-6:]))
-                  break
-              except Exception as e: print('ERR', v, e)
-          for u in ['https://sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-avance/datos.html','https://www.sepe.es/SiteSepe/contenidos/que_es_el_sepe/estadisticas/datos_avance/xls/empleo/evolparo.xls']:
-              try: print('SEPE ok', len(get(u, 40)))
-              except Exception as e: print('SEPE ERR', u[:60], e)
+                  b = get('https://www.sepe.es/SiteSepe/contenidos/que_es_el_sepe/estadisticas/datos_avance/xls/empleo/'+f)
+                  wb = xlrd.open_workbook(file_contents=b); print('###', f, len(b), [s.name for s in wb.sheets()])
+                  sh = wb.sheet_by_index(0)
+                  for i in list(range(min(14, sh.nrows))) + list(range(max(14, sh.nrows-5), sh.nrows)):
+                      print('  ', i, [str(c.value)[:14] for c in sh.row(i)[:8]])
+              except Exception as e: print('ERR', f, e)
           PY
           python3 p.py
