@@ -1,3 +1,22 @@
 {
- "lista": []
+ "lista": [
+  {
+   "t": "2026-12-03T09:13:48.326Z",
+   "id": "afiliados",
+   "titulo": "Afiliados a la Seguridad Social",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de nov 2026: 22.613.129 (antes oct 2026: 22.624.165)",
+   "periodo": "nov 2026",
+   "valor": 22613129
+  },
+  {
+   "t": "2026-12-03T09:13:48.326Z",
+   "id": "parored",
+   "titulo": "Paro registrado",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de nov 2026: 2.418.399 (antes oct 2026: 2.422.633)",
+   "periodo": "nov 2026",
+   "valor": 2418399
+  }
+ ]
 }
