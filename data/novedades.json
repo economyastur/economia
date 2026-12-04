@@ -1,6 +1,24 @@
 {
  "lista": [
   {
+   "t": "2026-12-04T16:07:43.565Z",
+   "id": "vivienda",
+   "titulo": "Precio de la vivienda",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de 3T 2026: 11,9 (antes 2T 2026: 12,2)",
+   "periodo": "3T 2026",
+   "valor": 11.9
+  },
+  {
+   "t": "2026-12-04T16:07:43.565Z",
+   "id": "ipi",
+   "titulo": "Producción industrial",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de oct 2026: 0,2 (antes sep 2026: 2)",
+   "periodo": "oct 2026",
+   "valor": 0.2
+  },
+  {
    "t": "2026-12-03T09:13:48.326Z",
    "id": "afiliados",
    "titulo": "Afiliados a la Seguridad Social",

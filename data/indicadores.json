@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T06:58:59.904Z",
+ "actualizado": "2026-12-04T16:07:43.565Z",
  "indicadores": {
   "paro": {
    "id": "paro",
@@ -10,7 +10,7 @@
    "fuente": "INE · Encuesta de Población Activa",
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T3",
@@ -236,7 +236,7 @@
    "url": "https://www.sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-avance/datos.html",
    "nota": "Demandantes de empleo parados inscritos en las oficinas públicas de empleo el último día del mes. No es la tasa de paro de la EPA: mide otra cosa y suele dar una cifra menor. Se compara con el mismo mes del año anterior porque el paro registrado tiene mucha estacionalidad.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-03T09:13:48.326Z",
    "ultimo": {
     "p": "2026-11",
@@ -462,7 +462,7 @@
    "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8",
    "nota": "Afiliación media del mes, todos los regímenes.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-03T09:13:48.326Z",
    "ultimo": {
     "p": "2026-11",
@@ -689,7 +689,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736045053&menu=ultiDatos&idp=1254735976596",
    "nota": "Coste salarial total por trabajador y mes (salario bruto, incluidas pagas extra y atrasos), todos los sectores. Se compara con el mismo trimestre del año anterior porque las pagas extra hacen que cada trimestre sea distinto.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T21:04:01.617Z",
    "ultimo": {
     "p": "2026-T2",
@@ -914,7 +914,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736164439&menu=ultiDatos&idp=1254735576581",
    "nota": "Volumen encadenado, corregido de estacionalidad y calendario.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T3",
@@ -1139,24 +1139,19 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736145519&menu=ultiDatos&idp=1254735976583",
    "nota": "Variación anual del índice general (total industria), corregida de efectos estacionales y de calendario.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
-   "publicado_detectado": "2026-12-01T21:04:01.617Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
+   "publicado_detectado": "2026-12-04T16:07:43.565Z",
    "ultimo": {
-    "p": "2026-09",
-    "etq": "sep 2026",
-    "v": 2
+    "p": "2026-10",
+    "etq": "oct 2026",
+    "v": 0.2
    },
    "anterior": {
-    "p": "2026-08",
-    "etq": "ago 2026",
-    "v": 1.3
+    "p": "2026-09",
+    "etq": "sep 2026",
+    "v": 1.9
    },
    "serie": [
-    {
-     "p": "2023-06",
-     "etq": "jun 2023",
-     "v": -2.1
-    },
     {
      "p": "2023-07",
      "etq": "jul 2023",
@@ -1165,7 +1160,7 @@
     {
      "p": "2023-08",
      "etq": "ago 2023",
-     "v": -3.3
+     "v": -3.4
     },
     {
      "p": "2023-09",
@@ -1220,7 +1215,7 @@
     {
      "p": "2024-07",
      "etq": "jul 2024",
-     "v": -0.7
+     "v": -0.8
     },
     {
      "p": "2024-08",
@@ -1235,7 +1230,7 @@
     {
      "p": "2024-10",
      "etq": "oct 2024",
-     "v": 2.4
+     "v": 2.5
     },
     {
      "p": "2024-11",
@@ -1260,7 +1255,7 @@
     {
      "p": "2025-03",
      "etq": "mar 2025",
-     "v": 0.7
+     "v": 0.6
     },
     {
      "p": "2025-04",
@@ -1280,12 +1275,12 @@
     {
      "p": "2025-07",
      "etq": "jul 2025",
-     "v": 2.5
+     "v": 2.4
     },
     {
      "p": "2025-08",
      "etq": "ago 2025",
-     "v": 3.3
+     "v": 3.2
     },
     {
      "p": "2025-09",
@@ -1295,7 +1290,7 @@
     {
      "p": "2025-10",
      "etq": "oct 2025",
-     "v": 1
+     "v": 1.2
     },
     {
      "p": "2025-11",
@@ -1310,7 +1305,7 @@
     {
      "p": "2026-01",
      "etq": "ene 2026",
-     "v": 0.1
+     "v": 0.2
     },
     {
      "p": "2026-02",
@@ -1335,7 +1330,7 @@
     {
      "p": "2026-06",
      "etq": "jun 2026",
-     "v": 1.2
+     "v": 1.1
     },
     {
      "p": "2026-07",
@@ -1350,7 +1345,12 @@
     {
      "p": "2026-09",
      "etq": "sep 2026",
-     "v": 2
+     "v": 1.9
+    },
+    {
+     "p": "2026-10",
+     "etq": "oct 2026",
+     "v": 0.2
     }
    ]
   },
@@ -1364,7 +1364,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176802&menu=ultiDatos&idp=1254735976607",
    "nota": "Índice general nacional, variación anual. El último mes puede ser el indicador adelantado, que se confirma a mediados del mes siguiente.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-11",
@@ -1589,24 +1589,19 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607",
    "nota": "Variación anual del índice general (vivienda nueva y de segunda mano).",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
-   "publicado_detectado": "2026-12-01T20:29:24.318Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
+   "publicado_detectado": "2026-12-04T16:07:43.565Z",
    "ultimo": {
+    "p": "2026-T3",
+    "etq": "3T 2026",
+    "v": 11.9
+   },
+   "anterior": {
     "p": "2026-T2",
     "etq": "2T 2026",
     "v": 12.2
    },
-   "anterior": {
-    "p": "2026-T1",
-    "etq": "1T 2026",
-    "v": 12.9
-   },
    "serie": [
-    {
-     "p": "2016-T3",
-     "etq": "3T 2016",
-     "v": 4
-    },
     {
      "p": "2016-T4",
      "etq": "4T 2016",
@@ -1801,6 +1796,11 @@
      "p": "2026-T2",
      "etq": "2T 2026",
      "v": 12.2
+    },
+    {
+     "p": "2026-T3",
+     "etq": "3T 2026",
+     "v": 11.9
     }
    ]
   },
@@ -1815,7 +1815,7 @@
    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&menu=ultiDatos&idp=1254735576757",
    "nota": "Número de compraventas de viviendas (libres y protegidas) inscritas en los registros de la propiedad en el mes. Refleja operaciones firmadas uno o dos meses antes. Se compara con el mismo mes del año anterior.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T21:04:01.617Z",
    "ultimo": {
     "p": "2026-09",
@@ -2040,7 +2040,7 @@
    "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA",
    "nota": "Media mensual del Euríbor a un año, el índice de referencia de la mayoría de las hipotecas a tipo variable en España.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T21:07:20.142Z",
    "ultimo": {
     "p": "2026-11",
@@ -2265,7 +2265,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=es",
    "nota": "Necesidad de financiación de las Administraciones Públicas, cifra notificada a la UE. Se muestra en positivo.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2025",
@@ -2346,7 +2346,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=es",
    "nota": "Deuda según el Protocolo de Déficit Excesivo.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-T2",
@@ -2572,7 +2572,7 @@
    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=es",
    "nota": "Impuestos y cotizaciones sociales netas sobre el PIB.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2025",
@@ -2653,7 +2653,7 @@
    "url": "https://data.ecb.europa.eu/data/datasets/IRS",
    "nota": "Diferencia entre la rentabilidad media mensual del bono a 10 años de España y la de Alemania, en puntos básicos.",
    "ok": true,
-   "comprobado": "2026-12-04T06:58:59.904Z",
+   "comprobado": "2026-12-04T16:07:43.565Z",
    "publicado_detectado": "2026-12-01T20:29:24.318Z",
    "ultimo": {
     "p": "2026-10",
