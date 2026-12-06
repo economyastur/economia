@@ -50,19 +50,35 @@ function spark(serie, w = 70, h = 26) {
   const pts = s.map((v, i) => `${(i * w / (s.length - 1)).toFixed(1)},${(h - 3 - (h - 6) * (v - min) / r).toFixed(1)}`);
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--acento)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts.at(-1).split(',')[0]}" cy="${pts.at(-1).split(',')[1]}" r="2.8" fill="var(--acento)"/></svg>`;
 }
+// Datos nuevos o revisados que aún no se han abierto (se guarda en este navegador)
+const LEIDOS = 'economia-leidos';
+let leidos = null;
+try { leidos = JSON.parse(localStorage.getItem(LEIDOS)); } catch {}
+const guardarLeidos = () => { try { localStorage.setItem(LEIDOS, JSON.stringify(leidos)); } catch {} };
+function sinLeer(id, x) {
+  if (!x?.publicado_detectado || !estado.nov.some(n => n.id === id && n.t === x.publicado_detectado)) return false;
+  return leidos[id] !== x.publicado_detectado;
+}
+function marcarLeido(id) {
+  const x = estado.ind?.indicadores?.[id]; if (!x?.publicado_detectado || leidos?.[id] === x.publicado_detectado) return;
+  leidos[id] = x.publicado_detectado; guardarLeidos();
+}
 const esNuevo = x => x.publicado_detectado && Date.now() - Date.parse(x.publicado_detectado) < 3 * 86400e3 && estado.nov.some(n => n.id === x.id && n.t === x.publicado_detectado);
 
 // ---------- pintado ----------
 function pintar() {
   const d = estado.ind; if (!d) { $('refrescar').textContent = 'Sin datos aún'; return; }
   $('refrescar').textContent = `Comprobado ${hace(d.actualizado)}`;
+  // Primera vez: se da por visto lo anterior; solo avisan los datos de los últimos 3 días y los que lleguen después
+  if (!leidos) { leidos = Object.fromEntries(Object.entries(d.indicadores).filter(([, x]) => !esNuevo(x)).map(([k, x]) => [k, x.publicado_detectado])); guardarLeidos(); }
   $('tarjetas').innerHTML = ORDEN.filter(k => d.indicadores[k]).map(k => {
-    const x = d.indicadores[k], va = variacion(x);
-    return `<a class="tarjeta" href="#i/${k}">
+    const x = d.indicadores[k], va = variacion(x), nl = sinLeer(k, x);
+    const tipo = nl && estado.nov.find(n => n.id === k && n.t === x.publicado_detectado)?.tipo === 'revision' ? 'revisado' : 'nuevo';
+    return `<a class="tarjeta${nl ? ' sin-leer' : ''}" href="#i/${k}"${nl ? ` aria-label="${x.titulo}: dato ${tipo} sin leer"` : ''}>
       ${x.ok ? '' : '<span class="t-error" title="La última consulta falló; se muestra el último dato válido">⚠︎</span>'}
       <div class="t-cab"><span class="t-tit">${x.titulo}</span><span class="t-ico">${ICO[k] ?? ''}</span></div>
       <div class="t-val${fmt(x.ultimo?.v ?? 0, x.dec).length > 7 ? ' largo' : ''}">${valorHTML(x)}</div>
-      <div class="t-per">${x.ultimo?.etq ?? ''}${esNuevo(x) ? ' <span class="etq nuevo">nuevo</span>' : ''}</div>
+      <div class="t-per">${x.ultimo?.etq ?? ''}${nl || esNuevo(x) ? ` <span class="etq nuevo">${nl ? tipo : 'nuevo'}</span>` : ''}</div>
       <div class="t-pie">${va ? `<span class="var ${va.clase}">${va.flecha} ${va.txt}</span>` : '<span></span>'}${spark(x.serie ?? [])}</div>
     </a>`;
   }).join('');
@@ -71,11 +87,12 @@ function pintar() {
 }
 function novedadesHTML(lista) {
   if (!lista.length) return '<li class="vacio">Aún no hay novedades. Cuando una fuente publique un dato nuevo o revise uno anterior, aparecerá aquí con la fecha en que se detectó.</li>';
-  return lista.map(n => `<li>${n.tipo === 'revision' ? '✏️' : '🆕'} <b>${n.titulo}</b>: ${n.texto}<small>Detectado el ${fechaHora(n.t)}</small></li>`).join('');
+  return lista.map(n => `<li>${n.tipo === 'revision' ? '✏️' : '🆕'} <a href="#i/${n.id}"><b>${n.titulo}</b></a>: ${n.texto}<small>Detectado el ${fechaHora(n.t)}</small></li>`).join('');
 }
 
 function pintarDetalle(id) {
   const x = estado.ind?.indicadores?.[id]; if (!x) return;
+  marcarLeido(id);
   $('d-ico').textContent = ICO[id] ?? '';
   $('d-titulo').textContent = x.titulo;
   $('d-periodicidad').textContent = x.periodicidad;
@@ -154,7 +171,7 @@ function ir() {
   const det = h.startsWith('#i/');
   $('v-inicio').classList.toggle('activa', !det);
   $('v-detalle').classList.toggle('activa', det);
-  if (det) pintarDetalle(h.slice(3));
+  if (det) pintarDetalle(h.slice(3)); else if (estado.ind) pintar();
   scrollTo({ top: 0 });
 }
 addEventListener('hashchange', ir);
