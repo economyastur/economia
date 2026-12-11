@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2026-12-11T00:24:31.531Z",
+   "id": "prima",
+   "titulo": "Prima de riesgo",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de nov 2026: 59 (antes oct 2026: 65)",
+   "periodo": "nov 2026",
+   "valor": 59
+  },
+  {
    "t": "2026-12-04T16:07:43.565Z",
    "id": "vivienda",
    "titulo": "Precio de la vivienda",
