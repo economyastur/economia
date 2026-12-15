@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2026-12-15T13:28:37.045Z",
+   "id": "ipc",
+   "titulo": "IPC",
+   "tipo": "revision",
+   "texto": "Revisado nov 2026: 4,1 → 4",
+   "periodo": "nov 2026",
+   "valor": 4
+  },
+  {
    "t": "2026-12-11T00:24:31.531Z",
    "id": "prima",
    "titulo": "Prima de riesgo",
