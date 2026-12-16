@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2026-12-16T08:09:17.722Z",
+   "id": "compraventas",
+   "titulo": "Compraventa de viviendas",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de oct 2026: 52.172 (antes sep 2026: 54.548)",
+   "periodo": "oct 2026",
+   "valor": 52172
+  },
+  {
    "t": "2026-12-15T13:28:37.045Z",
    "id": "ipc",
    "titulo": "IPC",
