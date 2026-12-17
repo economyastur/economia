@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Descargar indicadores
-        run: node scripts/update.mjs
+        run: node scripts/update.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Guardar cambios
         run: |
           git config user.name  "github-actions[bot]"

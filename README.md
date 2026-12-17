@@ -6,7 +6,7 @@ App web con los principales indicadores económicos de España, tomados **direct
 |---|---|---|
 | Tasa de paro | INE · EPA | `EPA452434` |
 | Paro registrado | SEPE, publicado por el ISTAC como datos abiertos | `E59021A_000001` |
-| Afiliados a la Seguridad Social | Seguridad Social · datos abiertos (afiliación media mensual) | CSV PXWeb |
+| Afiliados a la Seguridad Social | Seguridad Social · datos abiertos (afiliación media mensual) | Serie mensual oficial (`EST291` · XLSX) |
 | Coste salarial por trabajador | INE · Encuesta Trimestral de Coste Laboral | `ETCL67` |
 | Crecimiento del PIB | INE · Contabilidad Nacional Trimestral | `CNTR6654` |
 | Producción industrial | INE · Índice de Producción Industrial | `IPI15374` |
@@ -21,6 +21,6 @@ App web con los principales indicadores económicos de España, tomados **direct
 
 ## Cómo funciona
 
-- `scripts/update.mjs` consulta las APIs y guarda `data/indicadores.json` (último dato, anterior y serie) y `data/novedades.json` (datos nuevos y revisiones detectadas).
+- `scripts/update.mjs` consulta en paralelo (con límite por dominio) las APIs oficiales y guarda `data/indicadores.json` (último dato, anterior y serie) y `data/novedades.json` (datos nuevos y revisiones detectadas). Solo escribe nuevos commits cuando hay cambios reales en los datos, han pasado más de 20 h o se fuerza con `--force`.
 - La GitHub Action **Actualizar indicadores** lo ejecuta cada hora de 8 a 15 h en días laborables y una vez al día el resto.
 - La web es estática (GitHub Pages) e instalable en el móvil. Ninguna fuente necesita clave.
