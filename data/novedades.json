@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2026-12-17T10:49:53.824Z",
+   "id": "salario",
+   "titulo": "Coste salarial",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de 3T 2026: 2.345 €/mes (antes 2T 2026: 2.513 €/mes)",
+   "periodo": "3T 2026",
+   "valor": 2345.02
+  },
+  {
    "t": "2026-12-16T08:09:17.722Z",
    "id": "compraventas",
    "titulo": "Compraventa de viviendas",
