@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2026-12-23T14:59:34.038Z",
+   "id": "pib",
+   "titulo": "Crecimiento del PIB",
+   "tipo": "revision",
+   "texto": "Revisado 3T 2026: 2,7 % interanual → 2,8 % interanual",
+   "periodo": "3T 2026",
+   "valor": 2.75
+  },
+  {
    "t": "2026-12-17T10:49:53.824Z",
    "id": "salario",
    "titulo": "Coste salarial",
