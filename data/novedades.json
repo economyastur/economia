@@ -1,6 +1,15 @@
 {
  "lista": [
   {
+   "t": "2027-01-01T15:55:27.642Z",
+   "id": "euribor",
+   "titulo": "Euríbor a 12 meses",
+   "tipo": "nuevo",
+   "texto": "Nuevo dato de dic 2026: 3,335 % (antes nov 2026: 3,314 %)",
+   "periodo": "dic 2026",
+   "valor": 3.335
+  },
+  {
    "t": "2026-12-30T15:21:00.970Z",
    "id": "ipc",
    "titulo": "IPC",
